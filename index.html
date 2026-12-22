@@ -29,10 +29,13 @@ small{color:#8A969F;font-size:12.5px;max-width:320px;line-height:1.4}
 <body>
 <img src="icon-512.png" alt="">
 <h1>Romanini Turra</h1>
-<p>Abrindo o painel no Safari…</p>
+<p id="msg">Para instalar: toque em Compartilhar e depois em <b>Adicionar à Tela de Início</b>.</p>
 <a class="btn a" id="abrir" href="x-safari-https://claude.ai/artifact/WNarEWL3DUg63iNC1tkyH3">Abrir painel</a>
 <script>
 (function(){
+  var app = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  if (!app) return;
+  document.getElementById("msg").textContent = "Abrindo o painel no Safari…";
   var u = document.getElementById("abrir").href, last = 0;
   function go(){ var n = Date.now(); if (n - last < 1500) return; last = n; location.href = u; }
   window.addEventListener("pageshow", go);
